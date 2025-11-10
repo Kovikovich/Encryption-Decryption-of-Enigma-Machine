@@ -1,0 +1,68 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+
+char shift_letter(char c, int shift) {
+    return (c - 'A' + shift) % 26 + 'A';
+}
+
+
+char unshift_letter(char c, int shift) {
+    return (c - 'A' - shift + 26) % 26 + 'A';
+}
+
+
+char pass_through_rotor(char c, const string &rotor) {
+    return rotor[c - 'A'];
+}
+
+
+char pass_through_rotor_reverse(char c, const string &rotor) {
+    return 'A' + rotor.find(c);
+}
+
+int main() {
+    string mode;
+    getline(cin, mode);
+
+    int N;
+    cin >> N;
+    cin.ignore();
+
+    string rotor1, rotor2, rotor3;
+    getline(cin, rotor1);
+    getline(cin, rotor2);
+    getline(cin, rotor3);
+
+    string message;
+    getline(cin, message);
+
+    string result = "";
+    int letter_index = 0; 
+
+    for (char c : message) {
+        if (c >= 'A' && c <= 'Z') {
+            int shift = N + letter_index;
+            char tmp = c;
+
+            if (mode == "ENCODE") {
+                tmp = shift_letter(tmp, shift);
+                tmp = pass_through_rotor(tmp, rotor1);
+                tmp = pass_through_rotor(tmp, rotor2);
+                tmp = pass_through_rotor(tmp, rotor3);
+            } else { // DECODE
+                tmp = pass_through_rotor_reverse(tmp, rotor3);
+                tmp = pass_through_rotor_reverse(tmp, rotor2);
+                tmp = pass_through_rotor_reverse(tmp, rotor1);
+                tmp = unshift_letter(tmp, shift);
+            }
+
+            result += tmp;
+            letter_index++;
+        }
+      
+    }
+
+    cout << result << endl;
+    return 0;
+}
